@@ -194,23 +194,6 @@ section[id] {
   opacity: 0.8;
 }
 
-/* Purple print block behind the photo */
-.photo-halftone {
-  position: absolute;
-  inset: 1.25rem -1.25rem -1.25rem 1.25rem;
-  border-radius: var(--radius-lg);
-  background: var(--brand);
-}
-.photo-halftone::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 45%) 1.5px, transparent 2px) 0 0 /
-    9px 9px;
-}
-
 /* Cards that grow a little under the mouse */
 .hover-card:focus-within {
   border-color: var(--brand-text);

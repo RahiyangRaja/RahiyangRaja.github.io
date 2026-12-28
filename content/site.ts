@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // Everything written on the website lives in this file.
-// Photo, CV and project pictures are in the "public" folder.
+// The CV, logos and project pictures are in the "public" folder.
 // ─────────────────────────────────────────────────────────────
 
 type Project = {
@@ -152,7 +152,6 @@ export const site = {
   intro:
     "I have a strong interest in data analytics, quantitative analysis, and financial modeling, and I use statistical tools to turn raw data into meaningful insights.",
 
-  photo: "photo.jpg",
   cv: "cv.pdf",
   // The name the CV gets when someone downloads it
   cvName: "CV Rahiyang Raja Niskala Prabasmoro.pdf",
@@ -160,7 +159,6 @@ export const site = {
   facts: [
     { label: "GPA", value: "3.43 / 4.00" },
     { label: "Degree", value: "B.S. in Statistics" },
-    { label: "Expected graduation", value: "December 2027" },
     { label: "Based in", value: "Bandung, Indonesia" },
   ],
   interests: [
