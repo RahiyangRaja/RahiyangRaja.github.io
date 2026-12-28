@@ -163,57 +163,52 @@ section[id] {
   }
 }
 
-/* Animated page background (components/background.tsx) */
+/* Purple halftone behind the page (components/background.tsx) */
 .site-background {
   position: fixed;
   inset: 0 0 auto;
   height: 100lvh;
   z-index: -1;
-  overflow: hidden;
   pointer-events: none;
 }
-.site-background > i {
-  color: var(--tone-a);
-}
-.site-background > i + i {
-  color: var(--tone-b);
-}
 .site-background > canvas {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
+  color: color-mix(in oklab, var(--brand) 17%, transparent);
 }
-/* Duotone: purple is the first tone, teal the second */
-.site-background {
-  --tone-a: oklch(0.5 0.2 295);
-  --tone-b: oklch(0.6 0.12 200);
-  --glow: 15%;
+.dark .site-background > canvas {
+  color: color-mix(in oklab, var(--brand) 38%, transparent);
 }
-.dark .site-background {
-  --tone-a: oklch(0.62 0.19 298);
-  --tone-b: oklch(0.72 0.12 195);
-  --glow: 19%;
+
+/* Fades the dots out behind text that sits directly on them */
+.clear-behind {
+  position: relative;
 }
-.glow {
+.clear-behind::before {
+  content: "";
   position: absolute;
-  width: max(65vw, 36rem);
-  aspect-ratio: 1;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--tone) var(--glow), transparent),
-    transparent
-  );
+  inset: -2rem -1.5rem;
+  z-index: -1;
+  background: var(--background);
+  filter: blur(28px);
+  opacity: 0.8;
 }
-.glow-a {
-  --tone: var(--tone-a);
-  top: -20%;
-  left: -15%;
+
+/* Purple print block behind the photo */
+.photo-halftone {
+  position: absolute;
+  inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--brand);
 }
-.glow-b {
-  --tone: var(--tone-b);
-  right: -20%;
-  bottom: -25%;
+.photo-halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 45%) 1.5px, transparent 2px) 0 0 /
+    9px 9px;
 }
 
 /* Cards that grow a little under the mouse */
@@ -229,12 +224,6 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .glow-a {
-    animation: glow-a 16s ease-in-out infinite alternate;
-  }
-  .glow-b {
-    animation: glow-b 20s ease-in-out infinite alternate;
-  }
   .hover-card,
   .hover-card img {
     transition:
@@ -251,15 +240,5 @@ section[id] {
     .hover-card:hover img {
       transform: scale(1.05);
     }
-  }
-}
-@keyframes glow-a {
-  to {
-    transform: translate(35vw, 25vh) scale(1.15);
-  }
-}
-@keyframes glow-b {
-  to {
-    transform: translate(-35vw, -30vh) scale(0.9);
   }
 }
