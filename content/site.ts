@@ -25,6 +25,7 @@ type CreativeProject = {
   image?: string;
   link?: string;
 };
+type Skill = { name: string; logo?: string };
 type Certificate = {
   title: string;
   issuer: string;
@@ -175,17 +176,18 @@ export const site = {
   certificates,
   creativeProjects,
 
+  // Logos are in "public/skills". Leave logo out if a skill has none.
   skills: [
-    "R",
-    "Excel",
-    "Python",
-    "SQL",
-    "Figma",
-    "Canva",
-    "CapCut",
-    "DaVinci Resolve",
-    "Adobe Audition",
-  ],
+    { name: "R", logo: "skills/rstudio.svg" },
+    { name: "Excel", logo: "skills/excel.svg" },
+    { name: "Python", logo: "skills/python.svg" },
+    { name: "SQL", logo: "skills/sql.svg" },
+    { name: "Figma", logo: "skills/figma.svg" },
+    { name: "Canva", logo: "skills/canva.svg" },
+    { name: "CapCut", logo: "skills/capcut.svg" },
+    { name: "DaVinci Resolve", logo: "skills/davinci-resolve.svg" },
+    { name: "Adobe Audition", logo: "skills/audition.svg" },
+  ] as Skill[],
 
   contact: {
     email: "rahiyangniskala@gmail.com",
