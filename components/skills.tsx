@@ -16,7 +16,7 @@ export function Skills() {
               <img
                 src={asset(skill.logo)}
                 alt=""
-                className="size-8 object-contain motion-safe:transition-transform duration-300 motion-safe:group-hover:scale-125"
+                className="h-8 w-auto motion-safe:transition-transform duration-300 motion-safe:group-hover:scale-125"
               />
             )}
             {skill.name}

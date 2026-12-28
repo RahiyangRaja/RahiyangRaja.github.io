@@ -181,12 +181,12 @@ export const site = {
     { name: "R", logo: "skills/rstudio.svg" },
     { name: "Excel", logo: "skills/excel.svg" },
     { name: "Python", logo: "skills/python.svg" },
-    { name: "SQL", logo: "skills/sql.svg" },
+    { name: "SQL", logo: "skills/sql.png" },
     { name: "Figma", logo: "skills/figma.svg" },
-    { name: "Canva", logo: "skills/canva.svg" },
-    { name: "CapCut", logo: "skills/capcut.svg" },
-    { name: "DaVinci Resolve", logo: "skills/davinci-resolve.svg" },
-    { name: "Adobe Audition", logo: "skills/audition.svg" },
+    { name: "Canva", logo: "skills/canva.png" },
+    { name: "CapCut", logo: "skills/capcut.png" },
+    { name: "DaVinci Resolve", logo: "skills/davinci-resolve.png" },
+    { name: "Adobe Audition", logo: "skills/audition.png" },
   ] as Skill[],
 
   contact: {

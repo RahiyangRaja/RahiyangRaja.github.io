@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Background } from "@/components/background";
-import { Cursor } from "@/components/cursor";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -34,7 +33,6 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Background />
           {children}
-          <Cursor />
         </ThemeProvider>
       </body>
     </html>

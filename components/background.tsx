@@ -3,11 +3,17 @@
 import { useEffect, useRef } from "react";
 
 const LINK = 150; // points closer than this are joined by a line
-const MOUSE_LINK = 210; // the mouse joins points within this distance
 
-type Point = { x: number; y: number; vx: number; vy: number; r: number };
+type Point = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  tone: 0 | 1;
+};
 
-/** Drifting, connected data points and two faint purple glows behind the page. */
+/** Two-tone (purple and teal) glows and connected data points behind the page. */
 export function Background() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -17,39 +23,38 @@ export function Background() {
     if (!canvas || !ctx) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mouse = { x: -999, y: -999 };
     const points: Point[] = [];
     let width = 0;
     let height = 0;
-    let color = "";
+    let tones = ["", ""];
     let frame = 0;
     let last = 0;
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = color;
-      ctx.strokeStyle = color;
-      const line = (
-        a: Point,
-        x: number,
-        y: number,
-        max: number,
-        top: number,
-      ) => {
-        const distance = Math.hypot(a.x - x, a.y - y);
-        if (distance >= max) return;
-        ctx.globalAlpha = (1 - distance / max) * top;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-      };
       points.forEach((point, i) => {
         for (let j = i + 1; j < points.length; j++) {
-          line(point, points[j].x, points[j].y, LINK, 0.22);
+          const other = points[j];
+          const distance = Math.hypot(point.x - other.x, point.y - other.y);
+          if (distance >= LINK) continue;
+          // Lines blend from one point's tone to the other's
+          const blend = ctx.createLinearGradient(
+            point.x,
+            point.y,
+            other.x,
+            other.y,
+          );
+          blend.addColorStop(0, tones[point.tone]);
+          blend.addColorStop(1, tones[other.tone]);
+          ctx.strokeStyle = blend;
+          ctx.globalAlpha = (1 - distance / LINK) * 0.35;
+          ctx.beginPath();
+          ctx.moveTo(point.x, point.y);
+          ctx.lineTo(other.x, other.y);
+          ctx.stroke();
         }
-        line(point, mouse.x, mouse.y, MOUSE_LINK, 0.45);
-        ctx.globalAlpha = 0.4;
+        ctx.fillStyle = tones[point.tone];
+        ctx.globalAlpha = 0.55;
         ctx.beginPath();
         ctx.arc(point.x, point.y, point.r, 0, Math.PI * 2);
         ctx.fill();
@@ -76,7 +81,6 @@ export function Background() {
     const start = () => {
       cancelAnimationFrame(frame);
       if (still.matches) {
-        mouse.x = mouse.y = -999;
         draw();
       } else {
         last = performance.now();
@@ -111,39 +115,32 @@ export function Background() {
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           r: 1.5 + Math.random() * 2,
+          tone: points.length % 2 ? 1 : 0,
         });
       }
       draw();
     };
 
-    const readColor = () => {
-      color = getComputedStyle(canvas).color;
-      draw();
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || still.matches) return;
-      mouse.x = event.clientX;
-      mouse.y = event.clientY;
-    };
-    const leave = () => {
-      mouse.x = mouse.y = -999;
+    const readTones = () => {
+      tones = [...(canvas.parentElement?.querySelectorAll("i") ?? [])].map(
+        (swatch) => getComputedStyle(swatch).color,
+      );
     };
 
+    readTones();
     resize();
-    readColor();
     start();
-    const theme = new MutationObserver(readColor);
+    const theme = new MutationObserver(() => {
+      readTones();
+      draw();
+    });
     theme.observe(document.documentElement, { attributeFilter: ["class"] });
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", move);
-    document.documentElement.addEventListener("pointerleave", leave);
     still.addEventListener("change", start);
     return () => {
       cancelAnimationFrame(frame);
       theme.disconnect();
       window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", leave);
       still.removeEventListener("change", start);
     };
   }, []);
@@ -152,7 +149,10 @@ export function Background() {
     <div aria-hidden="true" className="site-background">
       <span className="glow glow-a" />
       <span className="glow glow-b" />
-      <canvas ref={ref} className="text-brand-text" />
+      {/* Colour swatches the drawing reads its two tones from */}
+      <i />
+      <i />
+      <canvas ref={ref} />
     </div>
   );
 }
