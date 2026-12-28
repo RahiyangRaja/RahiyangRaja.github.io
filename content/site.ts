@@ -18,6 +18,13 @@ export type Entry = {
   period: string;
   summary: string;
 };
+type CreativeProject = {
+  title: string;
+  description: string;
+  tools: string[];
+  image?: string;
+  link?: string;
+};
 type Certificate = {
   title: string;
   issuer: string;
@@ -116,31 +123,26 @@ const organizations: Entry[] = [
   },
 ];
 
-const committees: Entry[] = [
+const certificates: Certificate[] = [
   {
-    role: "Creative Staff",
-    place: "Putra Putri Padjadjaran",
-    period: "Oct 2026 to Nov 2026",
-    summary:
-      "Designed social media content covering the event schedule and key announcements.",
+    title:
+      "From Zero to Insights: Mastering Spatiotemporal Analysis in Data Science",
+    issuer: "Workshop RASIO 10.0, BE Himasta Unpad",
+    year: "Aug 2026",
   },
   {
-    role: "Vice Head of Publication, Design, and Documentation",
-    place: "MIPA Awards",
-    period: "Oct 2025 to Dec 2025",
-    summary: "Led 7 members and managed 37 design requests for the event.",
-  },
-  {
-    role: "Vice Head of Publication, Design, and Documentation",
-    place: "Statistics Day: Elevora",
-    period: "Jan 2025 to Nov 2025",
-    summary: "Led 7 members and managed 163 design requests for the event.",
+    title:
+      "AI-Assisted Scientific Writing: Strategi Menulis Paper Ilmiah yang Efektif tanpa Melanggar Etika Akademik",
+    issuer:
+      "Workshop Seminar Nasional Statistika XIV, Departemen Statistika Unpad",
+    year: "Aug 2026",
   },
 ];
 
-// The Certificates box appears as soon as you add one here, for example:
-// { title: "Name", issuer: "Who gave it", year: "2026", link: "https://..." },
-const certificates: Certificate[] = [];
+// The section says "Coming soon" until you add something here, for example:
+// { title: "Name", description: "What it is", tools: ["Figma"],
+//   image: "creative/file.jpg", link: "https://..." },
+const creativeProjects: CreativeProject[] = [];
 
 export const site = {
   name: "Rahiyang Raja Niskala Prabasmoro",
@@ -170,8 +172,8 @@ export const site = {
   projects,
   work,
   organizations,
-  committees,
   certificates,
+  creativeProjects,
 
   skills: [
     "R",

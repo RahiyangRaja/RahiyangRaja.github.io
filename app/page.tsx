@@ -1,4 +1,5 @@
 import { Contact } from "@/components/contact";
+import { Creative } from "@/components/creative";
 import { Experience } from "@/components/experience";
 import { Intro } from "@/components/intro";
 import { Navbar } from "@/components/navbar";
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <Projects />
         <Experience />
+        <Creative />
         <Skills />
         <Contact />
       </main>

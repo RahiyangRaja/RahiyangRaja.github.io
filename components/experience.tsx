@@ -1,7 +1,6 @@
 import {
   AwardIcon,
   BriefcaseIcon,
-  CalendarDaysIcon,
   type LucideIcon,
   UsersIcon,
 } from "lucide-react";
@@ -63,25 +62,6 @@ export function Experience() {
         />
       </div>
 
-      <div className="mt-4 rounded-lg border bg-muted p-1">
-        <div className="rounded-md border bg-card p-6 sm:p-8">
-          <h3 className="flex items-center gap-3 text-xl font-semibold tracking-tight">
-            <CalendarDaysIcon className="size-6 stroke-[1.75px] text-brand-text" />
-            Event committees
-          </h3>
-          <ul className="mt-6 grid gap-8 lg:grid-cols-3">
-            {site.committees.map((entry) => (
-              <li key={entry.place}>
-                <h4 className="text-lg font-semibold">{entry.place}</h4>
-                <p className="font-medium text-balance">{entry.role}</p>
-                <p className="text-sm text-muted-foreground">{entry.period}</p>
-                <p className="mt-2 text-muted-foreground">{entry.summary}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
       {site.certificates.length > 0 && (
         <div className="mt-4 rounded-lg border bg-muted p-1">
           <div className="rounded-md border bg-card p-6 sm:p-8">
@@ -95,7 +75,7 @@ export function Experience() {
                   key={`${item.title}-${index}`}
                   className="py-4 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-6"
                 >
-                  <span className="text-lg font-medium sm:flex-1">
+                  <span className="text-lg font-medium sm:flex-[2]">
                     {item.link ? (
                       <a
                         href={item.link}

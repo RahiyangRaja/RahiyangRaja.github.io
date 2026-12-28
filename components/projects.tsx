@@ -15,10 +15,10 @@ export function Projects() {
         {site.projects.map((project) => (
           <article
             key={project.title}
-            className="rounded-lg border bg-muted p-1"
+            className="hover-card rounded-lg border bg-muted p-1"
           >
             <div className="h-full flex flex-col rounded-md border bg-card overflow-hidden">
-              <div className="relative aspect-video border-b bg-background flex items-center justify-center">
+              <div className="relative aspect-video border-b bg-background flex items-center justify-center overflow-hidden">
                 {project.image ? (
                   // biome-ignore lint/performance/noImgElement: static export
                   <img
