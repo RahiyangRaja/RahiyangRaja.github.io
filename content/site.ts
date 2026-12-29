@@ -23,15 +23,12 @@ export type CreativeItem = {
   width: number;
   height: number;
   title: string;
-  client: string;
+  views?: string;
   link?: string;
 };
 export type CreativeFolder = {
   title: string;
-  sections: {
-    title?: string;
-    projects: { title: string; items: CreativeItem[] }[];
-  }[];
+  projects: { title: string; items: CreativeItem[] }[];
 };
 type Skill = { name: string; logo?: string };
 type Certificate = {
@@ -148,227 +145,193 @@ const certificates: Certificate[] = [
   },
 ];
 
-// Folders. Inside each one, the work is sorted into sections (the title is
-// optional) and then by project.
+// Folders, then the projects inside them.
 // Each picture needs two files in "public/creative": name.webp (large) and
 // name-small.webp (for the grid). Width and height are those of name.webp.
-// Add link: "https://..." to show a "Watch video" button.
+// Optional: views: "10.7K views", and link: "https://..." for a "Watch video"
+// button.
 const creativeProjects: CreativeFolder[] = [
   {
     title: "Feeds and posters",
-    sections: [
+    projects: [
       {
-        title: "Instagram feeds",
-        projects: [
+        title: "BE Himasta Unpad",
+        items: [
           {
-            title: "BE Himasta Unpad",
-            items: [
-              {
-                file: "senbora-5",
-                width: 643,
-                height: 797,
-                title: "Senbora Creation, Chapter 5",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "info-loker",
-                width: 643,
-                height: 798,
-                title: "Info Loker",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "apresiasi-math",
-                width: 641,
-                height: 797,
-                title: "Apresiasi Himasta: Mathematics Problem Solving",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "selamat-wisuda",
-                width: 637,
-                height: 790,
-                title: "Selamat Wisuda",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "apresiasi-putra-putri",
-                width: 637,
-                height: 796,
-                title: "Apresiasi Himasta: Putra Putri MIPA",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "apresiasi-pso",
-                width: 636,
-                height: 797,
-                title: "Apresiasi Himasta: Padjadjaran Statistics Olympiad",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "kompas-non-akademik",
-                width: 994,
-                height: 1246,
-                title: "Kompas Non-Akademik",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "jadwal-seminar",
-                width: 822,
-                height: 1030,
-                title: "Jadwal Seminar",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "extend-oprec-statday",
-                width: 1096,
-                height: 1370,
-                title: "Extend Open Recruitment, Statistics Day",
-                client: "BE Himasta Unpad 2025",
-              },
-              {
-                file: "himasta-madya",
-                width: 904,
-                height: 1600,
-                title: "Kabinet Madya Prakarsa",
-                client: "BE Himasta Unpad 2026",
-              },
-              {
-                file: "himasta-rekap",
-                width: 902,
-                height: 1600,
-                title: "Rekap Termin",
-                client: "BE Himasta Unpad 2026",
-              },
-            ],
+            file: "senbora-5",
+            width: 643,
+            height: 797,
+            title: "Senbora Creation, Chapter 5",
           },
           {
-            title: "Putra Putri Padjadjaran",
-            items: [
-              {
-                file: "ppp-grand-final",
-                width: 1095,
-                height: 1452,
-                title: "Grand Final",
-                client: "Putra Putri Padjadjaran 2026",
-              },
-              {
-                file: "ppp-opening",
-                width: 1206,
-                height: 1600,
-                title: "Opening Ceremony",
-                client: "Putra Putri Padjadjaran 2026",
-              },
-              {
-                file: "ppp-preliminary",
-                width: 1206,
-                height: 1600,
-                title: "Sparkle! Preliminary",
-                client: "Putra Putri Padjadjaran 2026",
-              },
-              {
-                file: "ppp-additional-class",
-                width: 1206,
-                height: 1600,
-                title: "Recap Additional Class 1",
-                client: "Putra Putri Padjadjaran 2026",
-              },
-              {
-                file: "ppp-participant",
-                width: 1206,
-                height: 1600,
-                title: "Participant Card",
-                client: "Putra Putri Padjadjaran 2026",
-              },
-              {
-                file: "ppp-portrait",
-                width: 1206,
-                height: 1600,
-                title: "Participant Portrait",
-                client: "Putra Putri Padjadjaran 2026",
-              },
-            ],
+            file: "info-loker",
+            width: 643,
+            height: 798,
+            title: "Info Loker",
           },
           {
-            title: "MIPA Awards",
-            items: [
-              {
-                file: "mipa-logo-reveal",
-                width: 1062,
-                height: 1400,
-                title: "Logo Reveal",
-                client: "MIPA Awards 2025",
-              },
-              {
-                file: "mipa-transparansi",
-                width: 1046,
-                height: 1399,
-                title: "Transparansi Penilaian",
-                client: "MIPA Awards 2025",
-              },
-            ],
+            file: "apresiasi-math",
+            width: 641,
+            height: 797,
+            title: "Apresiasi Himasta: Mathematics Problem Solving",
           },
           {
-            title: "Temanstat",
-            items: [
-              {
-                file: "temanstat-data",
-                width: 973,
-                height: 1292,
-                title: "Data Numpuk, Otak Buntu?",
-                client: "Temanstat",
-              },
-              {
-                file: "temanstat-intro",
-                width: 973,
-                height: 1292,
-                title: "Introducing Temanstat",
-                client: "Temanstat",
-              },
-            ],
+            file: "selamat-wisuda",
+            width: 637,
+            height: 790,
+            title: "Selamat Wisuda",
+          },
+          {
+            file: "apresiasi-putra-putri",
+            width: 637,
+            height: 796,
+            title: "Apresiasi Himasta: Putra Putri MIPA",
+          },
+          {
+            file: "apresiasi-pso",
+            width: 636,
+            height: 797,
+            title: "Apresiasi Himasta: Padjadjaran Statistics Olympiad",
+          },
+          {
+            file: "kompas-non-akademik",
+            width: 994,
+            height: 1246,
+            title: "Kompas Non-Akademik",
+          },
+          {
+            file: "jadwal-seminar",
+            width: 822,
+            height: 1030,
+            title: "Jadwal Seminar",
+          },
+          {
+            file: "extend-oprec-statday",
+            width: 1096,
+            height: 1370,
+            title: "Extend Open Recruitment, Statistics Day",
+          },
+          {
+            file: "himasta-madya",
+            width: 904,
+            height: 1600,
+            title: "Kabinet Madya Prakarsa",
+          },
+          {
+            file: "himasta-rekap",
+            width: 902,
+            height: 1600,
+            title: "Rekap Termin",
           },
         ],
       },
       {
-        title: "Posters and banners",
-        projects: [
+        title: "Putra Putri Padjadjaran",
+        items: [
           {
-            title: "Statistics Day",
-            items: [
-              {
-                file: "blazture",
-                width: 899,
-                height: 1600,
-                title: "Blazture",
-                client: "Statistics Day 2025",
-              },
-              {
-                file: "seminar-nasional",
-                width: 899,
-                height: 1600,
-                title: "Seminar Nasional Statistika XIII",
-                client: "Statistics Day 2025",
-              },
-              {
-                file: "blazture-audition",
-                width: 899,
-                height: 1600,
-                title: "Blazture Music Audition",
-                client: "Statistics Day 2025",
-              },
-            ],
+            file: "ppp-grand-final",
+            width: 1095,
+            height: 1452,
+            title: "Grand Final",
           },
           {
-            title: "Basket MIPA",
-            items: [
-              {
-                file: "basmi",
-                width: 1130,
-                height: 1600,
-                title: "BASMI 2025",
-                client: "Basket MIPA Unpad",
-              },
-            ],
+            file: "ppp-opening",
+            width: 1206,
+            height: 1600,
+            title: "Opening Ceremony",
+          },
+          {
+            file: "ppp-preliminary",
+            width: 1206,
+            height: 1600,
+            title: "Sparkle! Preliminary",
+          },
+          {
+            file: "ppp-additional-class",
+            width: 1206,
+            height: 1600,
+            title: "Recap Additional Class 1",
+          },
+          {
+            file: "ppp-participant",
+            width: 1206,
+            height: 1600,
+            title: "Participant Card",
+          },
+          {
+            file: "ppp-portrait",
+            width: 1206,
+            height: 1600,
+            title: "Participant Portrait",
+          },
+        ],
+      },
+      {
+        title: "Temanstat",
+        items: [
+          {
+            file: "temanstat-konsul",
+            width: 1080,
+            height: 1440,
+            title: "Butuh Konsul Statistik?",
+          },
+          {
+            file: "temanstat-team",
+            width: 1080,
+            height: 1440,
+            title: "Meet The Team!",
+          },
+          {
+            file: "temanstat-statistik-uji",
+            width: 1080,
+            height: 1440,
+            title: "Cara Cepat Menentukan Statistik Uji",
+          },
+          {
+            file: "temanstat-dasar-101",
+            width: 1080,
+            height: 1440,
+            title: "Statistika Dasar 101",
+          },
+        ],
+      },
+      {
+        title: "MIPA Awards",
+        items: [
+          {
+            file: "mipa-logo-reveal",
+            width: 1062,
+            height: 1400,
+            title: "Logo Reveal",
+          },
+          {
+            file: "mipa-transparansi",
+            width: 1046,
+            height: 1399,
+            title: "Transparansi Penilaian",
+          },
+        ],
+      },
+      {
+        title: "Statistics Day",
+        items: [
+          {
+            file: "blazture",
+            width: 899,
+            height: 1600,
+            title: "Blazture",
+          },
+          {
+            file: "seminar-nasional",
+            width: 899,
+            height: 1600,
+            title: "Seminar Nasional Statistika XIII",
+          },
+          {
+            file: "blazture-audition",
+            width: 899,
+            height: 1600,
+            title: "Blazture Music Audition",
           },
         ],
       },
@@ -376,90 +339,86 @@ const creativeProjects: CreativeFolder[] = [
   },
   {
     title: "Videos",
-    sections: [
+    projects: [
       {
-        projects: [
+        title: "BE Himasta Unpad",
+        items: [
           {
-            title: "BE Himasta Unpad",
-            items: [
-              {
-                file: "company-profile",
-                width: 1499,
-                height: 841,
-                title: "Company Profile, Kabinet Katalisator Harmoni",
-                client: "BE Himasta Unpad 2025",
-                link: "https://www.youtube.com/watch?v=IiQpQM6erUM",
-              },
-              {
-                file: "dies-natalis",
-                width: 1495,
-                height: 838,
-                title: "Dies Natalis 62 Tahun Statistika",
-                client: "Himasta FMIPA Unpad",
-                link: "https://www.youtube.com/watch?v=XKSLhOrAc0Q",
-              },
-              {
-                file: "aftermovie-granus",
-                width: 602,
-                height: 782,
-                title: "Aftermovie Granus",
-                client: "10.7K views, @himastaunpad",
-                link: "https://www.instagram.com/reels/DJg_ZSyTrKY/",
-              },
-              {
-                file: "aftermovie-company-visit",
-                width: 605,
-                height: 824,
-                title: "Aftermovie Company Visit",
-                client: "4,499 views, @himastaunpad",
-                link: "https://www.instagram.com/reel/DQlzIS3kmSg/",
-              },
-              {
-                file: "senbora-9",
-                width: 610,
-                height: 822,
-                title: "Senbora's Creation, Chapter 9",
-                client: "7,216 views, @himastaunpad",
-                link: "https://www.instagram.com/reels/DQPAR_Fj3VG/",
-              },
-              {
-                file: "senbora-8",
-                width: 610,
-                height: 795,
-                title: "Senbora Creation, Chapter 8",
-                client: "5,489 views, @himastaunpad",
-                link: "https://www.instagram.com/reel/DPEeJ8Mk2Tn/",
-              },
-            ],
+            file: "company-profile",
+            width: 1499,
+            height: 841,
+            title: "Company Profile, Kabinet Katalisator Harmoni",
+
+            link: "https://www.youtube.com/watch?v=IiQpQM6erUM",
           },
           {
-            title: "Statistics Day",
-            items: [
-              {
-                file: "teaser-elevora",
-                width: 716,
-                height: 403,
-                title: "Teaser, Statistics Day: Elevora",
-                client: "Statistics Day 2025",
-                link: "https://www.instagram.com/p/DLrcC8uITjL/",
-              },
-              {
-                file: "teaser-blues-jazz",
-                width: 718,
-                height: 404,
-                title: "Teaser, Blues and Jazz Meet The Culture",
-                client: "Blazture 2025",
-                link: "https://www.instagram.com/reel/DNN1HIuz5Bd/",
-              },
-              {
-                file: "teaser-olympiad",
-                width: 716,
-                height: 403,
-                title: "Teaser, Padjadjaran Statistics Olympiad",
-                client: "RASIO 2025",
-                link: "https://www.instagram.com/p/DMFTf0xzHmN/",
-              },
-            ],
+            file: "dies-natalis",
+            width: 1495,
+            height: 838,
+            title: "Dies Natalis 62 Tahun Statistika",
+
+            link: "https://www.youtube.com/watch?v=XKSLhOrAc0Q",
+          },
+          {
+            file: "aftermovie-granus",
+            width: 602,
+            height: 782,
+            title: "Aftermovie Granus",
+            views: "10.7K views",
+            link: "https://www.instagram.com/reels/DJg_ZSyTrKY/",
+          },
+          {
+            file: "aftermovie-company-visit",
+            width: 605,
+            height: 824,
+            title: "Aftermovie Company Visit",
+            views: "4,499 views",
+            link: "https://www.instagram.com/reel/DQlzIS3kmSg/",
+          },
+          {
+            file: "senbora-9",
+            width: 610,
+            height: 822,
+            title: "Senbora's Creation, Chapter 9",
+            views: "7,216 views",
+            link: "https://www.instagram.com/reels/DQPAR_Fj3VG/",
+          },
+          {
+            file: "senbora-8",
+            width: 610,
+            height: 795,
+            title: "Senbora Creation, Chapter 8",
+            views: "5,489 views",
+            link: "https://www.instagram.com/reel/DPEeJ8Mk2Tn/",
+          },
+        ],
+      },
+      {
+        title: "Statistics Day",
+        items: [
+          {
+            file: "teaser-elevora",
+            width: 716,
+            height: 403,
+            title: "Teaser, Statistics Day: Elevora",
+
+            link: "https://www.instagram.com/p/DLrcC8uITjL/",
+          },
+          {
+            file: "teaser-blues-jazz",
+            width: 718,
+            height: 404,
+            title: "Teaser, Blues and Jazz Meet The Culture",
+
+            link: "https://www.instagram.com/reel/DNN1HIuz5Bd/",
+          },
+          {
+            file: "teaser-olympiad",
+            width: 716,
+            height: 403,
+            title: "Teaser, Padjadjaran Statistics Olympiad",
+
+            link: "https://www.instagram.com/p/DMFTf0xzHmN/",
           },
         ],
       },

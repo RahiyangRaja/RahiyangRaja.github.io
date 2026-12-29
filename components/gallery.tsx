@@ -23,9 +23,7 @@ const shape = ({ width, height }: CreativeItem) => {
 };
 
 const itemsIn = (folder: CreativeFolder) =>
-  folder.sections.flatMap(({ projects }) =>
-    projects.flatMap(({ items }) => items),
-  );
+  folder.projects.flatMap(({ items }) => items);
 
 export function Gallery({ folders }: { folders: CreativeFolder[] }) {
   const viewer = useRef<HTMLDialogElement>(null);
@@ -73,70 +71,61 @@ export function Gallery({ folders }: { folders: CreativeFolder[] }) {
                 {folder.title}
               </h3>
             </div>
-            <div className="works space-y-14">
-              {folder.sections.map((section) => (
-                <div key={section.title ?? folder.title}>
-                  {section.title && (
-                    <p className="mb-6 text-xl font-semibold tracking-tight">
-                      {section.title}
-                    </p>
-                  )}
-                  <div className="flex flex-wrap gap-x-10 gap-y-10">
-                    {section.projects.map((project) => (
-                      <div key={project.title} className="max-w-full">
-                        <h4 className="mb-4 border-t pt-3 font-medium text-brand-text">
-                          {project.title}
-                        </h4>
-                        <ul className="gallery folder-contents">
-                          {project.items.map((item) => (
-                            <li key={item.file} data-shape={shape(item)}>
-                              <button
-                                type="button"
-                                aria-label={`View ${item.title} larger`}
-                                className="hover-card rounded-lg border bg-muted"
-                                onClick={() => {
-                                  setCurrent(item);
-                                  viewer.current?.showModal();
-                                }}
-                              >
-                                {/* biome-ignore lint/performance/noImgElement: static export */}
-                                <img
-                                  src={asset(
-                                    `creative/${item.file}-small.webp`,
-                                  )}
-                                  alt=""
-                                  width={item.width}
-                                  height={item.height}
-                                  loading="lazy"
-                                  className="size-full object-cover"
-                                />
-                              </button>
-                              <h5 className="mt-2.5 text-sm font-semibold leading-snug">
-                                {item.title}
-                              </h5>
-                              <p className="mt-0.5 text-sm text-muted-foreground">
-                                {item.client}
-                              </p>
-                              {item.link && (
-                                <a
-                                  href={item.link}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  aria-label={`Watch ${item.title}`}
-                                  className="inline-flex items-center gap-1 py-2 text-sm font-medium text-brand-text underline-offset-4 hover:underline"
-                                >
-                                  Watch video{" "}
-                                  <ArrowUpRightIcon className="size-4" />
-                                </a>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+            <div className="works">
+              <div className="flex flex-wrap gap-10">
+                {folder.projects.map((project) => (
+                  <div key={project.title} className="max-w-full">
+                    <h4 className="mb-4 border-t pt-3 font-medium text-brand-text">
+                      {project.title}
+                    </h4>
+                    <ul className="gallery folder-contents">
+                      {project.items.map((item) => (
+                        <li key={item.file} data-shape={shape(item)}>
+                          <button
+                            type="button"
+                            aria-label={`View ${item.title} larger`}
+                            className="hover-card rounded-lg border bg-muted"
+                            onClick={() => {
+                              setCurrent(item);
+                              viewer.current?.showModal();
+                            }}
+                          >
+                            {/* biome-ignore lint/performance/noImgElement: static export */}
+                            <img
+                              src={asset(`creative/${item.file}-small.webp`)}
+                              alt=""
+                              width={item.width}
+                              height={item.height}
+                              loading="lazy"
+                              className="size-full object-cover"
+                            />
+                          </button>
+                          <h5 className="mt-2.5 text-sm font-semibold leading-snug">
+                            {item.title}
+                          </h5>
+                          {item.views && (
+                            <p className="mt-0.5 text-sm text-muted-foreground">
+                              {item.views}
+                            </p>
+                          )}
+                          {item.link && (
+                            <a
+                              href={item.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Watch ${item.title}`}
+                              className="inline-flex items-center gap-1 py-2 text-sm font-medium text-brand-text underline-offset-4 hover:underline"
+                            >
+                              Watch video{" "}
+                              <ArrowUpRightIcon className="size-4" />
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </>
         ) : (
@@ -146,9 +135,7 @@ export function Gallery({ folders }: { folders: CreativeFolder[] }) {
                 <Folder
                   title={entry.title}
                   note={`${itemsIn(entry).length} works`}
-                  files={entry.sections
-                    .flatMap(({ projects }) => projects)
-                    .map(({ items }) => items[0].file)}
+                  files={entry.projects.map(({ items }) => items[0].file)}
                   onOpen={() => go(entry)}
                 />
               </li>
@@ -176,7 +163,9 @@ export function Gallery({ folders }: { folders: CreativeFolder[] }) {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-lg font-semibold">{current.title}</p>
-                <p className="text-sm text-white/70">{current.client}</p>
+                {current.views && (
+                  <p className="text-sm text-white/70">{current.views}</p>
+                )}
               </div>
               <button
                 type="button"
@@ -192,7 +181,7 @@ export function Gallery({ folders }: { folders: CreativeFolder[] }) {
               <img
                 key={current.file}
                 src={asset(`creative/${current.file}.webp`)}
-                alt={`${current.title}, ${current.client}`}
+                alt={current.title}
                 className="max-h-full max-w-full rounded-md object-contain"
               />
             </div>
