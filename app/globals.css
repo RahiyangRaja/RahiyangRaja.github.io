@@ -226,27 +226,54 @@ section[id] {
   }
 }
 
-/* Creative Projects: pictures of any shape, lined up in rows of equal height */
+/* Creative Projects: every tile in a row has the same height. A post is one
+   column wide, and the other shapes take their width from that height. */
+.works {
+  --columns: 2;
+  container-type: inline-size;
+}
+@media (min-width: 40rem) {
+  .works {
+    --columns: 4;
+  }
+}
+@media (min-width: 64rem) {
+  .works {
+    --columns: 5;
+  }
+}
+@media (min-width: 80rem) {
+  .works {
+    --columns: 6;
+  }
+}
 .gallery {
-  --row: 9.5rem;
+  --post: calc((100cqi - (var(--columns) - 1) * 1rem) / var(--columns) - 0.1px);
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem 1rem;
 }
-@media (min-width: 48rem) {
-  .gallery {
-    --row: 14rem;
-  }
-}
 .gallery > li {
-  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
-  max-width: calc(var(--ratio) * var(--row) * 1.45);
+  width: var(--post);
+}
+.gallery > [data-shape="tall"] {
+  width: calc(var(--post) * 3 / 4);
+}
+.gallery > [data-shape="wide"] {
+  width: min(100cqi, var(--post) * 64 / 27);
 }
 .gallery button {
   display: block;
   width: 100%;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   cursor: zoom-in;
+}
+.gallery > [data-shape="tall"] button {
+  aspect-ratio: 9 / 16;
+}
+.gallery > [data-shape="wide"] button {
+  aspect-ratio: 16 / 9;
 }
 .viewer::backdrop {
   background: rgb(0 0 0 / 85%);
@@ -272,8 +299,8 @@ section[id] {
 }
 @media (min-width: 64rem) {
   .folders {
-    --k: 0.67;
-    gap: 1.5rem 1rem;
+    --k: 0.8;
+    gap: 1.5rem;
   }
 }
 .folder {

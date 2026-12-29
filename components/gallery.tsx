@@ -7,7 +7,7 @@ import {
   ChevronRightIcon,
   XIcon,
 } from "lucide-react";
-import { type CSSProperties, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { CreativeFolder, CreativeItem } from "@/content/site";
 import { asset } from "@/lib/asset";
 import { Folder } from "./folder";
@@ -16,19 +16,26 @@ import { Button } from "./ui/button";
 const control =
   "flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25";
 
-const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+// Pictures of a similar shape share one frame, so they line up at one size
+const shape = ({ width, height }: CreativeItem) => {
+  const ratio = width / height;
+  return ratio > 1 ? "wide" : ratio < 0.65 ? "tall" : "post";
+};
+
+const itemsIn = (folder: CreativeFolder) =>
+  folder.sections.flatMap(({ projects }) =>
+    projects.flatMap(({ items }) => items),
+  );
 
 export function Gallery({ folders }: { folders: CreativeFolder[] }) {
   const viewer = useRef<HTMLDialogElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState<CreativeItem>();
   const [folder, setFolder] = useState<CreativeFolder>();
-  const [project, setProject] = useState<CreativeFolder["projects"][number]>();
-  const all = project?.items ?? [];
+  const all = folder ? itemsIn(folder) : [];
 
-  const go = (nextFolder?: CreativeFolder, nextProject?: typeof project) => {
-    setFolder(nextFolder);
-    setProject(nextProject);
+  const go = (next?: CreativeFolder) => {
+    setFolder(next);
     // The button that was pressed is gone, so keep keyboard users in place
     top.current?.focus({ preventScroll: true });
   };
@@ -46,111 +53,104 @@ export function Gallery({ folders }: { folders: CreativeFolder[] }) {
         ref={top}
         role="group"
         tabIndex={-1}
-        aria-label={["Creative folders", folder?.title, project?.title]
+        aria-label={["Creative folders", folder?.title]
           .filter(Boolean)
           .join(", ")}
         className="outline-none"
       >
-        {folder && (
-          <div className="mb-8 flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Back"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted"
-              onClick={() => go(project && folder)}
-            >
-              <ArrowLeftIcon className="size-5" />
-            </button>
-            <div>
-              <p className="text-sm text-muted-foreground">
-                {project ? folder.title : "All folders"}
-              </p>
+        {folder ? (
+          <>
+            <div className="mb-10 flex items-center gap-3">
+              <button
+                type="button"
+                aria-label="Back to all folders"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted"
+                onClick={() => go()}
+              >
+                <ArrowLeftIcon className="size-5" />
+              </button>
               <h3 className="text-2xl font-semibold leading-tight tracking-tight">
-                {project ? project.title : folder.title}
+                {folder.title}
               </h3>
             </div>
-          </div>
-        )}
-
-        {!folder && (
+            <div className="works space-y-14">
+              {folder.sections.map((section) => (
+                <div key={section.title ?? folder.title}>
+                  {section.title && (
+                    <p className="mb-6 text-xl font-semibold tracking-tight">
+                      {section.title}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-x-10 gap-y-10">
+                    {section.projects.map((project) => (
+                      <div key={project.title} className="max-w-full">
+                        <h4 className="mb-4 border-t pt-3 font-medium text-brand-text">
+                          {project.title}
+                        </h4>
+                        <ul className="gallery folder-contents">
+                          {project.items.map((item) => (
+                            <li key={item.file} data-shape={shape(item)}>
+                              <button
+                                type="button"
+                                aria-label={`View ${item.title} larger`}
+                                className="hover-card rounded-lg border bg-muted"
+                                onClick={() => {
+                                  setCurrent(item);
+                                  viewer.current?.showModal();
+                                }}
+                              >
+                                {/* biome-ignore lint/performance/noImgElement: static export */}
+                                <img
+                                  src={asset(
+                                    `creative/${item.file}-small.webp`,
+                                  )}
+                                  alt=""
+                                  width={item.width}
+                                  height={item.height}
+                                  loading="lazy"
+                                  className="size-full object-cover"
+                                />
+                              </button>
+                              <h5 className="mt-2.5 text-sm font-semibold leading-snug">
+                                {item.title}
+                              </h5>
+                              <p className="mt-0.5 text-sm text-muted-foreground">
+                                {item.client}
+                              </p>
+                              {item.link && (
+                                <a
+                                  href={item.link}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`Watch ${item.title}`}
+                                  className="inline-flex items-center gap-1 py-2 text-sm font-medium text-brand-text underline-offset-4 hover:underline"
+                                >
+                                  Watch video{" "}
+                                  <ArrowUpRightIcon className="size-4" />
+                                </a>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
           <ul className="folders folder-contents">
             {folders.map((entry) => (
               <li key={entry.title}>
                 <Folder
                   title={entry.title}
-                  note={count(entry.projects.length, "project")}
-                  files={
-                    entry.projects.length > 2
-                      ? entry.projects.map(({ items }) => items[0].file)
-                      : entry.projects.flatMap(({ items }) =>
-                          items.map((item) => item.file),
-                        )
-                  }
+                  note={`${itemsIn(entry).length} works`}
+                  files={entry.sections
+                    .flatMap(({ projects }) => projects)
+                    .map(({ items }) => items[0].file)}
                   onOpen={() => go(entry)}
                 />
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {folder && !project && (
-          <ul key={folder.title} className="folders folder-contents">
-            {folder.projects.map((entry) => (
-              <li key={entry.title}>
-                <Folder
-                  title={entry.title}
-                  note={count(entry.items.length, "item")}
-                  files={entry.items.map((item) => item.file)}
-                  onOpen={() => go(folder, entry)}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {project && (
-          <ul className="gallery folder-contents">
-            {project.items.map((item) => (
-              <li
-                key={item.file}
-                style={{ "--ratio": item.width / item.height } as CSSProperties}
-              >
-                <button
-                  type="button"
-                  aria-label={`View ${item.title} larger`}
-                  className="hover-card rounded-lg border bg-muted"
-                  onClick={() => {
-                    setCurrent(item);
-                    viewer.current?.showModal();
-                  }}
-                >
-                  {/* biome-ignore lint/performance/noImgElement: static export */}
-                  <img
-                    src={asset(`creative/${item.file}-small.webp`)}
-                    alt=""
-                    width={item.width}
-                    height={item.height}
-                    loading="lazy"
-                    className="h-auto w-full"
-                  />
-                </button>
-                <h4 className="mt-3 font-semibold leading-snug">
-                  {item.title}
-                </h4>
-                <p className="mt-0.5 text-sm text-muted-foreground">
-                  {item.client}
-                </p>
-                {item.link && (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Watch ${item.title}`}
-                    className="inline-flex items-center gap-1 py-2 text-sm font-medium text-brand-text underline-offset-4 hover:underline"
-                  >
-                    Watch video <ArrowUpRightIcon className="size-4" />
-                  </a>
-                )}
               </li>
             ))}
           </ul>

@@ -7,7 +7,7 @@ export function Creative() {
     <Section
       id="creative"
       title="Creative Projects"
-      intro="The design and video side of my work, sorted by type and project. Open a folder to look inside."
+      intro="The design and video side of my work, sorted by project. Open a folder to look inside."
     >
       <Gallery folders={site.creativeProjects} />
     </Section>
