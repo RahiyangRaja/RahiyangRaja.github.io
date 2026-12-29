@@ -7,9 +7,9 @@ export function Creative() {
     <Section
       id="creative"
       title="Creative Projects"
-      intro="The design and video side of my work. Select a picture to see it larger."
+      intro="The design and video side of my work, sorted by type and project. Open a folder to look inside."
     >
-      <Gallery groups={site.creativeProjects} />
+      <Gallery folders={site.creativeProjects} />
     </Section>
   );
 }

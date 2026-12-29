@@ -26,7 +26,10 @@ export type CreativeItem = {
   client: string;
   link?: string;
 };
-type CreativeGroup = { title: string; items: CreativeItem[] };
+export type CreativeFolder = {
+  title: string;
+  projects: { title: string; items: CreativeItem[] }[];
+};
 type Skill = { name: string; logo?: string };
 type Certificate = {
   title: string;
@@ -142,249 +145,309 @@ const certificates: Certificate[] = [
   },
 ];
 
+// Folders, then one subfolder per project, then the pictures inside it.
 // Each picture needs two files in "public/creative": name.webp (large) and
 // name-small.webp (for the grid). Width and height are those of name.webp.
 // Add link: "https://..." to show a "Watch video" button.
-const creativeProjects: CreativeGroup[] = [
+const creativeProjects: CreativeFolder[] = [
   {
     title: "Instagram feeds",
-    items: [
+    projects: [
       {
-        file: "ppp-opening",
-        width: 1206,
-        height: 1600,
-        title: "Opening Ceremony",
-        client: "Putra Putri Padjadjaran 2026",
+        title: "BE Himasta Unpad",
+        items: [
+          {
+            file: "himasta-madya",
+            width: 904,
+            height: 1600,
+            title: "Kabinet Madya Prakarsa",
+            client: "BE Himasta Unpad 2026",
+          },
+          {
+            file: "himasta-rekap",
+            width: 902,
+            height: 1600,
+            title: "Rekap Termin",
+            client: "BE Himasta Unpad 2026",
+          },
+          {
+            file: "senbora-5",
+            width: 643,
+            height: 797,
+            title: "Senbora Creation, Chapter 5",
+            client: "BE Himasta Unpad 2025",
+          },
+          {
+            file: "apresiasi-math",
+            width: 641,
+            height: 797,
+            title: "Apresiasi Himasta: Mathematics Problem Solving",
+            client: "BE Himasta Unpad 2025",
+          },
+          {
+            file: "selamat-wisuda",
+            width: 637,
+            height: 790,
+            title: "Selamat Wisuda",
+            client: "BE Himasta Unpad 2025",
+          },
+          {
+            file: "info-loker",
+            width: 643,
+            height: 798,
+            title: "Info Loker",
+            client: "BE Himasta Unpad 2025",
+          },
+          {
+            file: "apresiasi-putra-putri",
+            width: 637,
+            height: 796,
+            title: "Apresiasi Himasta: Putra Putri MIPA",
+            client: "BE Himasta Unpad 2025",
+          },
+          {
+            file: "apresiasi-pso",
+            width: 636,
+            height: 797,
+            title: "Apresiasi Himasta: Padjadjaran Statistics Olympiad",
+            client: "BE Himasta Unpad 2025",
+          },
+        ],
       },
       {
-        file: "ppp-grand-final",
-        width: 1095,
-        height: 1452,
-        title: "Grand Final",
-        client: "Putra Putri Padjadjaran 2026",
+        title: "Putra Putri Padjadjaran",
+        items: [
+          {
+            file: "ppp-grand-final",
+            width: 1095,
+            height: 1452,
+            title: "Grand Final",
+            client: "Putra Putri Padjadjaran 2026",
+          },
+          {
+            file: "ppp-opening",
+            width: 1206,
+            height: 1600,
+            title: "Opening Ceremony",
+            client: "Putra Putri Padjadjaran 2026",
+          },
+        ],
       },
       {
-        file: "mipa-transparansi",
-        width: 1046,
-        height: 1399,
-        title: "Transparansi Penilaian",
-        client: "MIPA Awards 2025",
+        title: "MIPA Awards",
+        items: [
+          {
+            file: "mipa-logo-reveal",
+            width: 1062,
+            height: 1400,
+            title: "Logo Reveal",
+            client: "MIPA Awards 2025",
+          },
+          {
+            file: "mipa-transparansi",
+            width: 1046,
+            height: 1399,
+            title: "Transparansi Penilaian",
+            client: "MIPA Awards 2025",
+          },
+        ],
       },
       {
-        file: "mipa-logo-reveal",
-        width: 1062,
-        height: 1400,
-        title: "Logo Reveal",
-        client: "MIPA Awards 2025",
+        title: "Temanstat",
+        items: [
+          {
+            file: "temanstat-data",
+            width: 973,
+            height: 1292,
+            title: "Data Numpuk, Otak Buntu?",
+            client: "Temanstat",
+          },
+          {
+            file: "temanstat-intro",
+            width: 973,
+            height: 1292,
+            title: "Introducing Temanstat",
+            client: "Temanstat",
+          },
+        ],
       },
       {
-        file: "temanstat-data",
-        width: 973,
-        height: 1292,
-        title: "Data Numpuk, Otak Buntu?",
-        client: "Temanstat",
-      },
-      {
-        file: "temanstat-intro",
-        width: 973,
-        height: 1292,
-        title: "Introducing Temanstat",
-        client: "Temanstat",
-      },
-      {
-        file: "himasta-rekap",
-        width: 902,
-        height: 1600,
-        title: "Rekap Termin",
-        client: "BE Himasta Unpad 2026",
-      },
-      {
-        file: "himasta-madya",
-        width: 904,
-        height: 1600,
-        title: "Kabinet Madya Prakarsa",
-        client: "BE Himasta Unpad 2026",
-      },
-      {
-        file: "voterastics",
-        width: 1204,
-        height: 1600,
-        title: "Hasil Perhitungan Suara",
-        client: "Voterastics 2025",
-      },
-      {
-        file: "senbora-5",
-        width: 643,
-        height: 797,
-        title: "Senbora Creation, Chapter 5",
-        client: "BE Himasta Unpad 2025",
-      },
-      {
-        file: "apresiasi-math",
-        width: 641,
-        height: 797,
-        title: "Apresiasi Himasta: Mathematics Problem Solving",
-        client: "BE Himasta Unpad 2025",
-      },
-      {
-        file: "selamat-wisuda",
-        width: 637,
-        height: 790,
-        title: "Selamat Wisuda",
-        client: "BE Himasta Unpad 2025",
-      },
-      {
-        file: "info-loker",
-        width: 643,
-        height: 798,
-        title: "Info Loker",
-        client: "BE Himasta Unpad 2025",
-      },
-      {
-        file: "apresiasi-putra-putri",
-        width: 637,
-        height: 796,
-        title: "Apresiasi Himasta: Putra Putri MIPA",
-        client: "BE Himasta Unpad 2025",
-      },
-      {
-        file: "apresiasi-pso",
-        width: 636,
-        height: 797,
-        title: "Apresiasi Himasta: Padjadjaran Statistics Olympiad",
-        client: "BE Himasta Unpad 2025",
+        title: "Voterastics",
+        items: [
+          {
+            file: "voterastics",
+            width: 1204,
+            height: 1600,
+            title: "Hasil Perhitungan Suara",
+            client: "Voterastics 2025",
+          },
+        ],
       },
     ],
   },
   {
     title: "Posters and banners",
-    items: [
+    projects: [
       {
-        file: "blazture",
-        width: 899,
-        height: 1600,
-        title: "Blazture",
-        client: "Statistics Day 2025",
+        title: "Statistics Day",
+        items: [
+          {
+            file: "blazture",
+            width: 899,
+            height: 1600,
+            title: "Blazture",
+            client: "Statistics Day 2025",
+          },
+          {
+            file: "seminar-nasional",
+            width: 899,
+            height: 1600,
+            title: "Seminar Nasional Statistika XIII",
+            client: "Statistics Day 2025",
+          },
+          {
+            file: "blazture-audition",
+            width: 899,
+            height: 1600,
+            title: "Blazture Music Audition",
+            client: "Statistics Day 2025",
+          },
+        ],
       },
       {
-        file: "seminar-nasional",
-        width: 899,
-        height: 1600,
-        title: "Seminar Nasional Statistika XIII",
-        client: "Statistics Day 2025",
-      },
-      {
-        file: "basmi",
-        width: 1130,
-        height: 1600,
-        title: "BASMI 2025",
-        client: "Basket MIPA Unpad",
-      },
-      {
-        file: "blazture-audition",
-        width: 899,
-        height: 1600,
-        title: "Blazture Music Audition",
-        client: "Statistics Day 2025",
+        title: "Basket MIPA",
+        items: [
+          {
+            file: "basmi",
+            width: 1130,
+            height: 1600,
+            title: "BASMI 2025",
+            client: "Basket MIPA Unpad",
+          },
+        ],
       },
     ],
   },
   {
     title: "Videos",
-    items: [
+    projects: [
       {
-        file: "company-profile",
-        width: 1499,
-        height: 841,
-        title: "Company Profile, Kabinet Katalisator Harmoni",
-        client: "BE Himasta Unpad 2025",
-        link: "https://www.youtube.com/watch?v=IiQpQM6erUM",
+        title: "BE Himasta Unpad",
+        items: [
+          {
+            file: "company-profile",
+            width: 1499,
+            height: 841,
+            title: "Company Profile, Kabinet Katalisator Harmoni",
+            client: "BE Himasta Unpad 2025",
+            link: "https://www.youtube.com/watch?v=IiQpQM6erUM",
+          },
+          {
+            file: "dies-natalis",
+            width: 1495,
+            height: 838,
+            title: "Dies Natalis 62 Tahun Statistika",
+            client: "Himasta FMIPA Unpad",
+            link: "https://www.youtube.com/watch?v=XKSLhOrAc0Q",
+          },
+          {
+            file: "aftermovie-granus",
+            width: 602,
+            height: 782,
+            title: "Aftermovie Granus",
+            client: "10.7K views, @himastaunpad",
+            link: "https://www.instagram.com/reels/DJg_ZSyTrKY/",
+          },
+          {
+            file: "aftermovie-company-visit",
+            width: 605,
+            height: 824,
+            title: "Aftermovie Company Visit",
+            client: "4,499 views, @himastaunpad",
+            link: "https://www.instagram.com/reel/DQlzIS3kmSg/",
+          },
+          {
+            file: "senbora-9",
+            width: 610,
+            height: 822,
+            title: "Senbora's Creation, Chapter 9",
+            client: "7,216 views, @himastaunpad",
+            link: "https://www.instagram.com/reels/DQPAR_Fj3VG/",
+          },
+          {
+            file: "senbora-8",
+            width: 610,
+            height: 795,
+            title: "Senbora Creation, Chapter 8",
+            client: "5,489 views, @himastaunpad",
+            link: "https://www.instagram.com/reel/DPEeJ8Mk2Tn/",
+          },
+        ],
       },
       {
-        file: "dies-natalis",
-        width: 1495,
-        height: 838,
-        title: "Dies Natalis 62 Tahun Statistika",
-        client: "Himasta FMIPA Unpad",
-        link: "https://www.youtube.com/watch?v=XKSLhOrAc0Q",
-      },
-      {
-        file: "aftermovie-granus",
-        width: 602,
-        height: 782,
-        title: "Aftermovie Granus",
-        client: "10.7K views, @himastaunpad",
-      },
-      {
-        file: "senbora-9",
-        width: 610,
-        height: 822,
-        title: "Senbora's Creation, Chapter 9",
-        client: "7,216 views, @himastaunpad",
-      },
-      {
-        file: "aftermovie-company-visit",
-        width: 605,
-        height: 824,
-        title: "Aftermovie Company Visit",
-        client: "4,499 views, @himastaunpad",
-      },
-      {
-        file: "senbora-8",
-        width: 610,
-        height: 795,
-        title: "Senbora Creation, Chapter 8",
-        client: "5,489 views, @himastaunpad",
-      },
-      {
-        file: "teaser-elevora",
-        width: 716,
-        height: 403,
-        title: "Teaser, Statistics Day: Elevora",
-        client: "Statistics Day 2025",
-        link: "https://www.instagram.com/p/DLrcC8uITjL/",
-      },
-      {
-        file: "teaser-blues-jazz",
-        width: 718,
-        height: 404,
-        title: "Teaser, Blues and Jazz Meet The Culture",
-        client: "Blazture 2025",
-        link: "https://www.instagram.com/reel/DNN1HIuz5Bd/",
-      },
-      {
-        file: "teaser-olympiad",
-        width: 716,
-        height: 403,
-        title: "Teaser, Padjadjaran Statistics Olympiad",
-        client: "RASIO 2025",
-        link: "https://www.instagram.com/p/DMFTf0xzHmN/",
+        title: "Statistics Day",
+        items: [
+          {
+            file: "teaser-elevora",
+            width: 716,
+            height: 403,
+            title: "Teaser, Statistics Day: Elevora",
+            client: "Statistics Day 2025",
+            link: "https://www.instagram.com/p/DLrcC8uITjL/",
+          },
+          {
+            file: "teaser-blues-jazz",
+            width: 718,
+            height: 404,
+            title: "Teaser, Blues and Jazz Meet The Culture",
+            client: "Blazture 2025",
+            link: "https://www.instagram.com/reel/DNN1HIuz5Bd/",
+          },
+          {
+            file: "teaser-olympiad",
+            width: 716,
+            height: 403,
+            title: "Teaser, Padjadjaran Statistics Olympiad",
+            client: "RASIO 2025",
+            link: "https://www.instagram.com/p/DMFTf0xzHmN/",
+          },
+        ],
       },
     ],
   },
   {
     title: "Clothing",
-    items: [
+    projects: [
       {
-        file: "jacket",
-        width: 1600,
-        height: 925,
-        title: "Cabinet jacket, Madya Prakarsa",
-        client: "BE Himasta Unpad 2026",
+        title: "BE Himasta Unpad",
+        items: [
+          {
+            file: "jacket",
+            width: 1600,
+            height: 925,
+            title: "Cabinet jacket, Madya Prakarsa",
+            client: "BE Himasta Unpad 2026",
+          },
+          {
+            file: "jersey",
+            width: 1600,
+            height: 802,
+            title: "Basketball jersey",
+            client: "Himpunan Mahasiswa Statistika Unpad",
+          },
+        ],
       },
       {
-        file: "jersey",
-        width: 1600,
-        height: 802,
-        title: "Basketball jersey",
-        client: "Himpunan Mahasiswa Statistika Unpad",
-      },
-      {
-        file: "shooting-shirt",
-        width: 1600,
-        height: 983,
-        title: "Shooting shirt",
-        client: "Basket MIPA 2025",
+        title: "Basket MIPA",
+        items: [
+          {
+            file: "shooting-shirt",
+            width: 1600,
+            height: 983,
+            title: "Shooting shirt",
+            client: "Basket MIPA 2025",
+          },
+        ],
       },
     ],
   },
