@@ -225,3 +225,29 @@ section[id] {
     }
   }
 }
+
+/* Creative Projects: pictures of any shape, lined up in rows of equal height */
+.gallery {
+  --row: 9.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 1rem;
+}
+@media (min-width: 48rem) {
+  .gallery {
+    --row: 17rem;
+  }
+}
+.gallery > li {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  max-width: calc(var(--ratio) * var(--row) * 1.45);
+}
+.gallery button {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.viewer::backdrop {
+  background: rgb(0 0 0 / 85%);
+}

@@ -18,13 +18,15 @@ export type Entry = {
   period: string;
   summary: string;
 };
-type CreativeProject = {
+export type CreativeItem = {
+  file: string;
+  width: number;
+  height: number;
   title: string;
-  description: string;
-  tools: string[];
-  image?: string;
+  client: string;
   link?: string;
 };
+type CreativeGroup = { title: string; items: CreativeItem[] };
 type Skill = { name: string; logo?: string };
 type Certificate = {
   title: string;
@@ -140,10 +142,220 @@ const certificates: Certificate[] = [
   },
 ];
 
-// The section says "Coming soon" until you add something here, for example:
-// { title: "Name", description: "What it is", tools: ["Figma"],
-//   image: "creative/file.jpg", link: "https://..." },
-const creativeProjects: CreativeProject[] = [];
+// Each picture needs two files in "public/creative": name.webp (large) and
+// name-small.webp (for the grid). Width and height are those of name.webp.
+// Add link: "https://..." to show an "Open" button.
+const creativeProjects: CreativeGroup[] = [
+  {
+    title: "Instagram feeds",
+    items: [
+      {
+        file: "ppp-opening",
+        width: 1206,
+        height: 1600,
+        title: "Opening Ceremony",
+        client: "Putra Putri Padjadjaran 2026",
+      },
+      {
+        file: "ppp-grand-final",
+        width: 1095,
+        height: 1452,
+        title: "Grand Final",
+        client: "Putra Putri Padjadjaran 2026",
+      },
+      {
+        file: "mipa-transparansi",
+        width: 1046,
+        height: 1399,
+        title: "Transparansi Penilaian",
+        client: "MIPA Awards 2025",
+      },
+      {
+        file: "mipa-logo-reveal",
+        width: 1062,
+        height: 1400,
+        title: "Logo Reveal",
+        client: "MIPA Awards 2025",
+      },
+      {
+        file: "temanstat-data",
+        width: 973,
+        height: 1292,
+        title: "Data Numpuk, Otak Buntu?",
+        client: "Temanstat",
+      },
+      {
+        file: "temanstat-intro",
+        width: 973,
+        height: 1292,
+        title: "Introducing Temanstat",
+        client: "Temanstat",
+      },
+      {
+        file: "himasta-rekap",
+        width: 902,
+        height: 1600,
+        title: "Rekap Termin",
+        client: "BE Himasta Unpad 2026",
+      },
+      {
+        file: "himasta-madya",
+        width: 904,
+        height: 1600,
+        title: "Kabinet Madya Prakarsa",
+        client: "BE Himasta Unpad 2026",
+      },
+      {
+        file: "voterastics",
+        width: 1204,
+        height: 1600,
+        title: "Hasil Perhitungan Suara",
+        client: "Voterastics 2025",
+      },
+      {
+        file: "senbora-5",
+        width: 643,
+        height: 797,
+        title: "Senbora Creation, Chapter 5",
+        client: "BE Himasta Unpad 2025",
+      },
+      {
+        file: "apresiasi-math",
+        width: 641,
+        height: 797,
+        title: "Apresiasi Himasta: Mathematics Problem Solving",
+        client: "BE Himasta Unpad 2025",
+      },
+      {
+        file: "selamat-wisuda",
+        width: 637,
+        height: 790,
+        title: "Selamat Wisuda",
+        client: "BE Himasta Unpad 2025",
+      },
+      {
+        file: "info-loker",
+        width: 643,
+        height: 798,
+        title: "Info Loker",
+        client: "BE Himasta Unpad 2025",
+      },
+      {
+        file: "apresiasi-putra-putri",
+        width: 637,
+        height: 796,
+        title: "Apresiasi Himasta: Putra Putri MIPA",
+        client: "BE Himasta Unpad 2025",
+      },
+      {
+        file: "apresiasi-pso",
+        width: 636,
+        height: 797,
+        title: "Apresiasi Himasta: Padjadjaran Statistics Olympiad",
+        client: "BE Himasta Unpad 2025",
+      },
+    ],
+  },
+  {
+    title: "Posters and banners",
+    items: [
+      {
+        file: "blazture",
+        width: 899,
+        height: 1600,
+        title: "Blazture",
+        client: "Statistics Day 2025",
+      },
+      {
+        file: "basmi",
+        width: 1130,
+        height: 1600,
+        title: "BASMI 2025",
+        client: "Basket MIPA Unpad",
+      },
+      {
+        file: "blazture-audition",
+        width: 899,
+        height: 1600,
+        title: "Blazture Music Audition",
+        client: "Statistics Day 2025",
+      },
+    ],
+  },
+  {
+    title: "Videos",
+    items: [
+      {
+        file: "company-profile",
+        width: 1499,
+        height: 841,
+        title: "Company Profile, Kabinet Katalisator Harmoni",
+        client: "BE Himasta Unpad 2025",
+      },
+      {
+        file: "dies-natalis",
+        width: 1495,
+        height: 838,
+        title: "Dies Natalis Statistika ke-62",
+        client: "Himasta FMIPA Unpad",
+      },
+      {
+        file: "aftermovie-granus",
+        width: 602,
+        height: 782,
+        title: "Aftermovie Granus",
+        client: "10.7K views, @himastaunpad",
+      },
+      {
+        file: "senbora-9",
+        width: 610,
+        height: 822,
+        title: "Senbora's Creation, Chapter 9",
+        client: "7,216 views, @himastaunpad",
+      },
+      {
+        file: "aftermovie-company-visit",
+        width: 605,
+        height: 824,
+        title: "Aftermovie Company Visit",
+        client: "4,499 views, @himastaunpad",
+      },
+      {
+        file: "senbora-8",
+        width: 610,
+        height: 795,
+        title: "Senbora Creation, Chapter 8",
+        client: "5,489 views, @himastaunpad",
+      },
+    ],
+  },
+  {
+    title: "Clothing",
+    items: [
+      {
+        file: "jacket",
+        width: 1600,
+        height: 925,
+        title: "Cabinet jacket, Madya Prakarsa",
+        client: "BE Himasta Unpad 2026",
+      },
+      {
+        file: "jersey",
+        width: 1600,
+        height: 802,
+        title: "Basketball jersey",
+        client: "Himpunan Mahasiswa Statistika Unpad",
+      },
+      {
+        file: "shooting-shirt",
+        width: 1600,
+        height: 983,
+        title: "Shooting shirt",
+        client: "Basket MIPA 2025",
+      },
+    ],
+  },
+];
 
 export const site = {
   name: "Rahiyang Raja Niskala Prabasmoro",
