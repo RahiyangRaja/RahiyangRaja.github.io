@@ -144,7 +144,7 @@ const certificates: Certificate[] = [
 
 // Each picture needs two files in "public/creative": name.webp (large) and
 // name-small.webp (for the grid). Width and height are those of name.webp.
-// Add link: "https://..." to show an "Open" button.
+// Add link: "https://..." to show a "Watch video" button.
 const creativeProjects: CreativeGroup[] = [
   {
     title: "Instagram feeds",
@@ -298,13 +298,15 @@ const creativeProjects: CreativeGroup[] = [
         height: 841,
         title: "Company Profile, Kabinet Katalisator Harmoni",
         client: "BE Himasta Unpad 2025",
+        link: "https://www.youtube.com/watch?v=IiQpQM6erUM",
       },
       {
         file: "dies-natalis",
         width: 1495,
         height: 838,
-        title: "Dies Natalis Statistika ke-62",
+        title: "Dies Natalis 62 Tahun Statistika",
         client: "Himasta FMIPA Unpad",
+        link: "https://www.youtube.com/watch?v=XKSLhOrAc0Q",
       },
       {
         file: "aftermovie-granus",
@@ -340,13 +342,15 @@ const creativeProjects: CreativeGroup[] = [
         height: 403,
         title: "Teaser, Statistics Day: Elevora",
         client: "Statistics Day 2025",
+        link: "https://www.instagram.com/p/DLrcC8uITjL/",
       },
       {
         file: "teaser-blues-jazz",
         width: 718,
         height: 404,
         title: "Teaser, Blues and Jazz Meet The Culture",
-        client: "Blazture, Statistics Day 2025",
+        client: "Blazture 2025",
+        link: "https://www.instagram.com/reel/DNN1HIuz5Bd/",
       },
       {
         file: "teaser-olympiad",
@@ -354,6 +358,7 @@ const creativeProjects: CreativeGroup[] = [
         height: 403,
         title: "Teaser, Padjadjaran Statistics Olympiad",
         client: "RASIO 2025",
+        link: "https://www.instagram.com/p/DMFTf0xzHmN/",
       },
     ],
   },

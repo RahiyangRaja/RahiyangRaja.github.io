@@ -70,6 +70,17 @@ export function Gallery({
                   <p className="mt-0.5 text-sm text-muted-foreground">
                     {item.client}
                   </p>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Watch ${item.title}`}
+                      className="inline-flex items-center gap-1 py-2 text-sm font-medium text-brand-text underline-offset-4 hover:underline"
+                    >
+                      Watch video <ArrowUpRightIcon className="size-4" />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -128,7 +139,7 @@ export function Gallery({
               {current.link && (
                 <Button asChild variant="brand">
                   <a href={current.link} target="_blank" rel="noreferrer">
-                    Open <ArrowUpRightIcon />
+                    Watch video <ArrowUpRightIcon />
                   </a>
                 </Button>
               )}
